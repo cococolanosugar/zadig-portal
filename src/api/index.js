@@ -9,7 +9,8 @@ const returnFullResponseRegexAPIs = [/api\/aslan\/environment\/environments\/[a-
 const ignoreErrReqPrefix = '/api/aslan/services/validateUpdate/'
 const ignoreErrReqAPIs = ['/api/aslan/system/jenkins/user/connection', '/api/aslan/system/sonar/validate', '/api/aslan/system/project_management/validate']
 const ignoreErrResponse = 'the following services are modified since last update:'
-const analyticsPrefix = 'https://api.koderover.com'
+// const analyticsPrefix = 'https://api.koderover.com'
+const analyticsPrefix = 'http://localhost/null'
 const analyticsReq = `${analyticsPrefix}/api/operation/upload`
 const userInitEnvRoute = '/v1/projects/initialize/'
 
@@ -230,7 +231,7 @@ export function analyticsRequestAPI (payload) {
 }
 
 export function userStatisticsAPI () {
-  return http.get(`/api/v1/user/count`)
+  return http.get(`/api/v1/users/count`)
 }
 
 export function uploadUserNumberAPI (payload) {
@@ -1970,7 +1971,7 @@ export function queryRoleBindingsAPI (projectName) {
 }
 
 export function queryUserBindingsAPI (uid, projectName = '') { // Query all binding roles of the user, pass projectName for project binding, default is system binding
-  return http.get(`/api/v1/userbindings?uid=${uid}&projectName=${projectName}`)
+  return http.get(`/api/v1/policy/userbindings?uid=${uid}&projectName=${projectName}`)
 }
 
 export function getArtifactFileAPI (payload, id, projectName = '') {
